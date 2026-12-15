@@ -1,6 +1,6 @@
 # Simulação de Malwares em Python: Ransomware e Keylogger (Ambiente Seguro)
 
-> **Aviso Legal e Ético:** Todos os códigos e testes documentados neste repositório foram executados exclusivamente em **ambiente controlado de laboratório** (máquina virtual Kali Linux e ambiente Windows local de testes), utilizando arquivos fictícios e contas de teste, com finalidade estritamente educacional e de conscientização em Segurança da Informação.
+> **Aviso Legal e Ético:** Todos os códigos e testes documentados neste repositório foram executados exclusivamente em **ambiente controlado de laboratório**, utilizando arquivos fictícios e contas de teste, com finalidade estritamente educacional e de conscientização em Segurança da Informação.
 
 Este projeto documenta a implementação prática, os testes realizados e a análise defensiva do desafio de simulação de malwares em Python, utilizando como base os códigos disponibilizados pela **professora Isadora Ferrão**, com capturas de tela e evidências produzidas durante a execução em laboratório.
 
@@ -10,7 +10,6 @@ Este projeto documenta a implementação prática, os testes realizados e a aná
 
 1. [Estrutura do Repositório](#estrutura-do-repositório)
 2. [Ransomware Simulado](#ransomware-simulado)
-   - [Arquivos de Teste e Funcionamento](#arquivos-de-teste-e-funcionamento)
    - [Criptografia (`ransoware.py`) e Mensagem de Resgate](#criptografia-ransowarepy-e-mensagem-de-resgate)
    - [Descriptografia (`descriptografar.py`)](#descriptografia-descriptografarpy)
    - [Evidências dos Testes](#evidências-dos-testes)
@@ -59,35 +58,15 @@ Este projeto documenta a implementação prática, os testes realizados e a aná
 
 ## Ransomware Simulado
 
-### Arquivos de Teste e Funcionamento
+### Criptografia (`ransoware.py`)
 
-Para simular um ataque sem comprometer dados reais, foram utilizados arquivos fictícios dentro do diretório [`test_files`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE/test_files):
-
-- [`dados_confidenciais`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE/test_files/dados_confidenciais): armazena nome, usuário, perfil e senha fictícios em texto claro.
-- [`senhas.txt`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE/test_files/senhas.txt): armazena uma credencial fictícia em texto claro (`senha1: DIO_2025@hackers!@#`).
-
-### Criptografia (`ransoware.py`) e Mensagem de Resgate
-
-O script [`ransoware.py`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE/ransoware.py) utiliza criptografia simétrica **Fernet** (da biblioteca `cryptography`) e executa o seguinte fluxo:
-
-1. **Geração e salvamento da chave (`gerar_chave` / `carregar_chave`):** gera uma chave Fernet e a salva em [`chave.key`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE/chave.key).
-2. **Varredura de alvos (`encontrar_arquivos`):** percorre recursivamente o diretório `test_files` com `os.walk`, ignorando o próprio script e arquivos `.key`.
-3. **Criptografia (`criptografar_arquivo`):** lê os bytes originais de cada arquivo, cifra com `Fernet(chave).encrypt(dados)` e sobrescreve o arquivo original com o conteúdo cifrado.
-4. **Nota de resgate (`criar_mensagem_resgate`):** cria o arquivo [`LEIA ISSO.txt`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE/LEIA%20ISSO.txt) simulando a exigência de pagamento para liberação da chave:
-
-```text
-Seus arquivos foram criptografados!
-Envia 1 bitcoin para o endereço X e envie o comprovante!
-Depois disso, enviaremos a chave para você recuperar seus dados!
-```
+Para simular um ataque sem comprometer dados reais, foram utilizados arquivos fictícios dentro do diretório [`test_files`]. Qualquer arquivo que esteja dentro desde diretório será criptografado ao executar o script [`ransoware.py`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE/ransoware.py).
+Foram criados dois arquivos .txt [`dados_confidenciais`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE/test_files/dados_confidenciais) e [`senhas.txt`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE/test_files/senhas.txt) para a demonstração.
+No fim da execução do script é criado um arquivo [`LEIA ISSO.txt`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE/LEIA%20ISSO.txt) simulando a exigência de pagamento para liberação da chave.
 
 ### Descriptografia (`descriptografar.py`)
 
 O script [`descriptografar.py`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE/descriptografar.py) realiza o processo inverso para restauração controlada dos dados no laboratório:
-
-1. Carrega a chave armazenada em `chave.key`.
-2. Localiza os arquivos em `test_files`.
-3. Aplica `Fernet(chave).decrypt(dados)` e grava novamente o conteúdo original em cada arquivo, exibindo `"Arquivos restaurados com sucesso"`.
 
 ### Evidências dos Testes
 
@@ -95,7 +74,7 @@ O script [`descriptografar.py`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE
 
 ![Conteúdo original do arquivo dados_confidenciais antes da criptografia](./Imagens/RansomwareTeste/ArquivoSenhasAntes.png)
 
-2. **Execução do script `ransoware.py` no terminal (Kali Linux):**
+2. **Execução do script `ransoware.py`:**
 
 ![Execução do script ransoware.py exibindo confirmação no terminal](./Imagens/RansomwareTeste/execucaoCodigoRansowarePython.png)
 
@@ -119,24 +98,16 @@ O script [`keylogger.pyw`](./CodigosProfessoraIsadoraFerrao/Keylogger/Keylogger/
 
 ### Envio Automático por E-mail (`keylogger_email.py`)
 
-O script [`keylogger_email.py`](./CodigosProfessoraIsadoraFerrao/Keylogger/Keylogger/keylogger_email.py) evolui a captura mantendo as teclas em memória na variável global `log` e realizando exfiltração periódica:
-
-- **Agendamento recorrente:** utiliza `threading.Timer(15, enviar_email)` para disparar o envio em intervalos regulares sem bloquear o listener de teclado.
-- **Envio via SMTP:** conecta ao servidor `smtp.gmail.com` na porta `587` com `starttls()`, autentica com as credenciais configuradas no ambiente de teste e envia o conteúdo capturado com o assunto `"Dados capturados pelo keylogger"`, limpando o buffer `log` após a tentativa de envio.
-
-> **Nota de segurança:** No código versionado no repositório, as variáveis `EMAIL_ORIGEM`, `EMAIL_DESTINO` e `SENHA_EMAIL` foram mantidas vazias (`""`) para evitar exposição de credenciais.
+O script [`keylogger_email.py`](./CodigosProfessoraIsadoraFerrao/Keylogger/Keylogger/keylogger_email.py) evolui a captura mantendo as teclas em memória na variável global `log` e realizando exfiltração periódica.
+Utilizando envio via SMTP, é realizado autenticação de credenciais e envia automaticamente em intervalos regulares para o e-mail configurado nas variáveis `EMAIL_ORIGEM`, `EMAIL_DESTINO` e `SENHA_EMAIL`.
 
 ### Evidências dos Testes
 
-1. **Registro prévio de captura em `log.txt` no Kali Linux** (expondo credenciais digitadas, trechos de texto, URL sensível e sequências `^C` / `^Z`):
-
-![Arquivo log.txt aberto no nano exibindo teclas e credenciais capturadas](./Imagens/RansomwareTeste/logTextoAntes.png)
-
-2. **Execução de `keylogger.pyw` no Windows**, capturando em tempo real o texto digitado no Bloco de Notas (`xd.txt`) para o arquivo `log.txt`:
+1. **Execução de `keylogger.pyw`, capturando em tempo real o texto digitado para o arquivo `log.txt`:
 
 ![Execução do keylogger.pyw capturando digitação do Bloco de Notas em log.txt](./Imagens/KeylogTeste/1.png)
 
-3. **Execução de `keylogger_email.py` no Windows**, demonstrando o envio automático das teclas digitadas diretamente para a caixa de entrada do Gmail:
+2. **Execução de `keylogger_email.py`, demonstrando o envio automático das teclas digitadas diretamente para a caixa de entrada do Gmail:
 
 ![Execução do keylogger_email.py com recebimento do e-mail contendo as teclas capturadas](./Imagens/KeylogTeste/2.png)
 
