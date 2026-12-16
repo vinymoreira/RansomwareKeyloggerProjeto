@@ -79,6 +79,7 @@ O script [`descriptografar.py`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE
 ![Execução do script ransoware.py exibindo confirmação no terminal](./Imagens/RansomwareTeste/execucaoCodigoRansowarePython.png)
 
 3. **Arquivos após a criptografia**:
+   OBS: O arquivo log.txt foi renomeado para senhas.txt antes da execução do script, mas é o mesmo arquivo.
 
 | `dados_confidenciais` criptografado | `senhas.txt` criptografado |
 | :---: | :---: |
