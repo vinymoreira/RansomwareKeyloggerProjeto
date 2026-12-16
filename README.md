@@ -72,7 +72,7 @@ O script [`descriptografar.py`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE
 
 1. **Estado original antes da criptografia**:
 
-![Conteúdo original do arquivo dados_confidenciais antes da criptografia](./Imagens/RansomwareTeste/ArquivoSenhasAntes.png)
+![Conteúdo original do arquivo senhas.txt antes da criptografia](./Imagens/RansomwareTeste/ArquivoSenhasAntes.png) ![Conteúdo original do arquivo dados_confidenciais antes da criptografia](./Imagens/RansomwareTeste/ArquivoDadosConfidenciaisAntes.png)
 
 2. **Execução do script `ransoware.py`:**
 
