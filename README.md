@@ -49,8 +49,7 @@ Este projeto documenta a implementação prática, os testes realizados e a aná
 │       ├── ArquivoDadosConfidenciaisDepoispng.png
 │       ├── ArquivoSenhasAntes.png
 │       ├── ArquivoSenhasDepois.png
-│       ├── execucaoCodigoRansowarePython.png
-│       └── logTextoAntes.png
+│       └── execucaoCodigoRansowarePython.png.png
 └── README.md
 ```
 
