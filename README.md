@@ -70,7 +70,7 @@ O script [`descriptografar.py`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE
 ### Evidências dos Testes
 
 1. **Estado original antes da criptografia**:
-    >OBS: Não foi capturado imagem do estado original do arquivo senhas.txt porém é o mesmo que se encontra no diretório [`test_files`], nas imagens [`RansomwareTeste`] o nome da imagem do estado original do arquivo [`dados_confidenciais`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE/test_files/dados_confidenciais) esta como [`ArquivoSenhasAntes.png`](./Imagens/RansomwareTeste/ArquivoSenhasAntes.png).
+    >OBS: Não foi capturado imagem do estado original do arquivo [`senhas.txt`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE/test_files/senhas.txt) porém é o mesmo que se encontra no diretório [`test_files`], nas imagens [`RansomwareTeste`] o nome da imagem do estado original do arquivo [`dados_confidenciais`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE/test_files/dados_confidenciais) esta como [`ArquivoSenhasAntes.png`](./Imagens/RansomwareTeste/ArquivoSenhasAntes.png).
 
 ![Conteúdo original do arquivo senhas.txt antes da criptografia](./Imagens/RansomwareTeste/ArquivoSenhasAntes.png)
 
