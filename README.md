@@ -71,16 +71,16 @@ O script [`descriptografar.py`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE
 ### Evidências dos Testes
 
 1. **Estado original antes da criptografia**:
+    >OBS: Não foi capturado imagem do estado original do arquivo dados confidenciais porém é o mesmo que se encontra no diretório [`test_files`].
 
-![Conteúdo original do arquivo senhas.txt antes da criptografia](./Imagens/RansomwareTeste/ArquivoSenhasAntes.png) ![Conteúdo original do arquivo dados_confidenciais antes da criptografia](./Imagens/RansomwareTeste/logTextoAntes.png)
+![Conteúdo original do arquivo senhas.txt antes da criptografia](./Imagens/RansomwareTeste/ArquivoSenhasAntes.png)
 
 2. **Execução do script `ransoware.py`:**
 
 ![Execução do script ransoware.py exibindo confirmação no terminal](./Imagens/RansomwareTeste/execucaoCodigoRansowarePython.png)
 
 3. **Arquivos após a criptografia**:
-   >OBS: O arquivo log.txt foi renomeado para senhas.txt antes da execução do script, mas é o mesmo arquivo.
-
+  
 | `dados_confidenciais` criptografado | `senhas.txt` criptografado |
 | :---: | :---: |
 | ![dados_confidenciais criptografado](./Imagens/RansomwareTeste/ArquivoDadosConfidenciaisDepoispng.png) | ![senhas.txt criptografado](./Imagens/RansomwareTeste/ArquivoSenhasDepois.png) |
