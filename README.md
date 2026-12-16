@@ -65,7 +65,7 @@ No fim da execução do script é criado um arquivo [`LEIA ISSO.txt`](./CodigosP
 
 ### Descriptografia (`descriptografar.py`)
 
-O script [`descriptografar.py`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE/descriptografar.py) realiza o processo inverso para restauração controlada dos dados no laboratório:
+O script [`descriptografar.py`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE/descriptografar.py) realiza o processo inverso para restauração controlada dos dados no laboratório. Assim todos os arquivos que estavam criptografados retornam ao estado original. Este script foi executado ao fim dos testes documentados abaixo.
 
 ### Evidências dos Testes
 
