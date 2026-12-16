@@ -10,14 +10,14 @@ Este projeto documenta a implementação prática, os testes realizados e a aná
 
 1. [Estrutura do Repositório](#estrutura-do-repositório)
 2. [Ransomware Simulado](#ransomware-simulado)
-   - [Criptografia (`ransoware.py`) e Mensagem de Resgate](#criptografia-ransowarepy-e-mensagem-de-resgate)
+   - [Criptografia (`ransoware.py`)](#criptografia-ransowarepy)
    - [Descriptografia (`descriptografar.py`)](#descriptografia-descriptografarpy)
    - [Evidências dos Testes](#evidências-dos-testes)
 3. [Keylogger Simulado](#keylogger-simulado)
    - [Captura de Teclas e Furtividade (`keylogger.pyw`)](#captura-de-teclas-e-furtividade-keyloggerpyw)
    - [Envio Automático por E-mail (`keylogger_email.py`)](#envio-automático-por-e-mail-keylogger_emailpy)
    - [Evidências dos Testes](#evidências-dos-testes-1)
-4. [Reflexão sobre Defesa e Medidas de Prevenção](#reflexão-sobre-defesa-e-medidas-de-prevenção)
+4. [Medidas de Prevenção](#medidas-de-prevenção)
 
 ---
 
@@ -70,7 +70,7 @@ O script [`descriptografar.py`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE
 
 ### Evidências dos Testes
 
-1. **Estado original antes da criptografia** (`dados_confidenciais` em texto claro):
+1. **Estado original antes da criptografia**:
 
 ![Conteúdo original do arquivo dados_confidenciais antes da criptografia](./Imagens/RansomwareTeste/ArquivoSenhasAntes.png)
 
@@ -78,7 +78,7 @@ O script [`descriptografar.py`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE
 
 ![Execução do script ransoware.py exibindo confirmação no terminal](./Imagens/RansomwareTeste/execucaoCodigoRansowarePython.png)
 
-3. **Arquivos após a criptografia** (conteúdo substituído por tokens Fernet/Base64 iniciados por `gAAAAAB...`):
+3. **Arquivos após a criptografia**:
 
 | `dados_confidenciais` criptografado | `senhas.txt` criptografado |
 | :---: | :---: |
@@ -90,11 +90,8 @@ O script [`descriptografar.py`](./CodigosProfessoraIsadoraFerrao/MALWARE/MALWARE
 
 ### Captura de Teclas e Furtividade (`keylogger.pyw`)
 
-O script [`keylogger.pyw`](./CodigosProfessoraIsadoraFerrao/Keylogger/Keylogger/keylogger.pyw) usa `pynput.keyboard.Listener` para interceptar eventos de teclado e registrar o que é digitado em [`log.txt`](./CodigosProfessoraIsadoraFerrao/Keylogger/Keylogger/log.txt):
+O script [`keylogger.pyw`](./CodigosProfessoraIsadoraFerrao/Keylogger/Keylogger/keylogger.pyw) usa `pynput.keyboard.Listener` para interceptar eventos de teclado e registrar o que é digitado em [`log.txt`](./CodigosProfessoraIsadoraFerrao/Keylogger/Keylogger/log.txt).
 
-- **Extensão `.pyw` (furtividade no Windows):** permite que o script seja executado pelo `pythonw.exe` sem abrir janela de console visível ao usuário.
-- **Limpeza do log (`IGNORAR`):** descarta teclas modificadoras e de controle que geram ruído na leitura (`shift`, `ctrl_l`, `ctrl_r`, `alt_l`, `alt_r`, `caps_lock`, `cmd`).
-- **Formatação de teclas especiais:** converte `space` em espaço, `enter` em quebra de linha (`\n`), `tab` em tabulação (`\t`), `backspace` em espaço e `esc` em `[ESC]`.
 
 ### Envio Automático por E-mail (`keylogger_email.py`)
 
@@ -113,26 +110,28 @@ Utilizando envio via SMTP, é realizado autenticação de credenciais e envia au
 
 ---
 
-## Reflexão sobre Defesa e Medidas de Prevenção
+## Medidas de Prevenção
 
 A simulação prática evidencia o quão simples pode ser, em termos de código, causar **indisponibilidade de dados** (ransomware) ou **vazamento silencioso de credenciais** (keylogger) quando um sistema não possui camadas adequadas de proteção. Abaixo estão as principais medidas de defesa em profundidade:
 
-### 1. Antivírus / EDR (Detecção e Resposta em Endpoints)
-- **Análise comportamental e heurística:** além de assinaturas tradicionais, soluções modernas de antivírus/EDR monitoram comportamentos anômalos, como processos Python desconhecidos realizando leitura e sobrescrita rápida de múltiplos arquivos (ransomware) ou registrando *hooks* globais de teclado e abrindo conexões SMTP em segundo plano (keylogger).
-- **Controle de execução (*Application Allowlisting*):** restringir a execução de scripts `.py`, `.pyw` e binários não assinados em diretórios de usuário reduz significativamente a superfície de ataque.
+### 1. Antivírus e Firewall atualizados
+- Além de assinaturas tradicionais, soluções modernas de antivírus monitoram comportamentos anômalos, como processos Python desconhecidos realizando leitura e sobrescrita rápida de múltiplos arquivos (ransomware) ou registrando *hooks* globais de teclado e abrindo conexões SMTP em segundo plano (keylogger).
+- Restringe a execução de scripts `.py`, `.pyw` e binários não assinados em diretórios de usuário.
+- Firewalls bem configurados impedem que processos comuns da estação de trabalho iniciem conexões diretas com servidores SMTP externos.
 
-### 2. Firewall e Monitoramento de Rede
-- **Bloqueio de tráfego de saída (*egress filtering*):** firewalls bem configurados impedem que processos comuns da estação de trabalho iniciem conexões diretas com servidores SMTP externos (porta `587`/`465`) ou servidores de comando e controle (C2).
-- **Inspeção e alertas:** monitorar picos incomuns de conexões de saída e bloqueio de movimentação lateral entre máquinas da rede local.
 
-### 3. Sandboxing e Isolamento
-- **Execução em ambiente isolado:** arquivos recebidos por e-mail ou baixados da internet devem ser abertos em *sandboxes* (ou máquinas virtuais descartáveis) para observar o comportamento antes de tocar o sistema principal.
-- **Princípio do Menor Privilégio:** operar no dia a dia com contas sem privilégios administrativos limita o alcance de scripts maliciosos no sistema de arquivos e no registro/serviços do sistema operacional.
-- **Isolamento de entrada no sistema:** em sistemas Linux modernos, o servidor gráfico **Wayland** restringe a captura global de teclado entre janelas, dificultando a ação de keyloggers simples baseados em X11.
+### 2. Monitoramento de comportamento dos aplicativos
+- Programas que acessam vários arquivos e os modificam, como no caso do ransomware, podem ser detectados facilmente por soluções de monitoramento com IA e bloqueados mesmo sem a detecção de um antivírus.
 
-### 4. Backups e Gestão de Credenciais
-- **Regra de Backup 3-2-1:** manter 3 cópias dos dados, em 2 mídias diferentes, sendo ao menos **1 cópia offline ou imutável** — garantindo recuperação sem pagamento de resgate em caso de ransomware.
-- **Cofres de senhas e MFA:** nunca armazenar senhas em arquivos de texto plano (como `senhas.txt`). Utilizar gerenciadores de senhas com preenchimento automático (que reduzem a digitação manual) combinados com **Autenticação Multifator (MFA/2FA)** para neutralizar senhas eventualmente capturadas.
+### 3. Conscientização do Usuário
+- A maioria das infecções por ransomware e spyware começa com um clique em anexo malicioso, link falso ou execução de arquivo disfarçado (como um `.pyw` oculto). Treinar usuários para desconfiar de remetentes, extensões suspeitas e pedidos urgentes é uma das defesas mais eficazes.
 
-### 5. Conscientização do Usuário
-- **Educação contínua contra Engenharia Social e Phishing:** a maioria das infecções por ransomware e spyware começa com um clique em anexo malicioso, link falso ou execução de arquivo disfarçado (como um `.pyw` oculto). Treinar usuários para desconfiar de remetentes, extensões suspeitas e pedidos urgentes é uma das defesas mais eficazes.
+
+### 4. Ambiente Controlado
+
+- Arquivos recebidos por e-mail ou baixados da internet devem ser abertos em *sandboxes* (ou máquinas virtuais descartáveis) para observar o comportamento antes de tocar o sistema principal.
+- Testes também devem ser realizados sob os mesmos critérios do item anterior, para evitar que dados importantes sejam acidentalmente comprometidos.
+
+### 5. Backups e Gestão de Credenciais
+- Manter cópias dos dados, em mídias diferentes, garantindo recuperação sem pagamento de resgate em caso de ransomware.
+- Utilizar gerenciadores de senhas com preenchimento automático (que reduzem a digitação manual) combinados com Autenticação Multifator para neutralizar senhas eventualmente capturadas.
